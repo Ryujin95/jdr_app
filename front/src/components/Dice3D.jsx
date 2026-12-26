@@ -16,6 +16,8 @@ import D12Die from "./dice/D12Die.jsx";
 import D20Die from "./dice/D20Die.jsx";
 import D4Die from "./dice/D4Die.jsx";
 import D100Die from "./dice/D100Die.jsx";
+import DiceSoundToggle from "./dice/audio/DiceSoundToggle.jsx";
+import { useDiceRollAudio } from "./dice/audio/useDiceRollAudio.js";
 
 function getDiceHistoryKey(campaignId) {
   return `dice-history:${String(campaignId)}`;
@@ -372,6 +374,7 @@ export default function Dice3D({ campaignId }) {
   const [rollingTargets, setRollingTargets] = useState([]);
   const [displayedRolls, setDisplayedRolls] = useState([]);
   const [overlayResult, setOverlayResult] = useState(null);
+  const { soundEnabled, startSound, stopSound, toggleSound } = useDiceRollAudio({ isOpen, campaignId });
 
   const fakeIntervalRef = useRef(null);
   const rollTimeoutRef = useRef(null);
@@ -407,6 +410,7 @@ export default function Dice3D({ campaignId }) {
     clearTimeout(rollTimeoutRef.current);
     clearTimeout(overlayTimeoutRef.current);
 
+    startSound(ROLL_RESULT_DELAY_MS);
     setIsRolling(true);
     setOverlayResult(null);
     setRollingTargets(finalRolls);
@@ -417,6 +421,7 @@ export default function Dice3D({ campaignId }) {
     }, 95);
 
     rollTimeoutRef.current = window.setTimeout(() => {
+      stopSound();
       clearInterval(fakeIntervalRef.current);
 
       const entry = {
@@ -447,7 +452,7 @@ export default function Dice3D({ campaignId }) {
         setDisplayedRolls([]);
       }, 1900);
     }, ROLL_RESULT_DELAY_MS);
-  }, [campaignId, diceCount, isRolling, selectedDieType]);
+  }, [campaignId, diceCount, isRolling, selectedDieType, startSound, stopSound]);
 
   const activeRolls = isRolling ? displayedRolls : overlayResult?.rolls || [];
   const isSmall = activeRolls.length >= 6;
@@ -469,13 +474,16 @@ export default function Dice3D({ campaignId }) {
           <div className="dice-panel-top">
             <h2 className="dice-panel-title">Lancer de {selectedDieType}</h2>
 
-            <button
-              type="button"
-              className="dice-clear-btn"
-              onClick={clearDiceHistory}
-            >
-              Vider
-            </button>
+            <div className="dice-panel-audio-actions">
+              <DiceSoundToggle enabled={soundEnabled} onToggle={toggleSound} />
+              <button
+                type="button"
+                className="dice-clear-btn"
+                onClick={clearDiceHistory}
+              >
+                Vider
+              </button>
+            </div>
           </div>
 
           <div className="dice-controls">

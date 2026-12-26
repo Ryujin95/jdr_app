@@ -6,7 +6,7 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: "jsdom",
-      include: ["tests/ui/dice3D.test.jsx"],
+      include: ["tests/ui/dice3D.test.jsx", "tests/ui/diceSound.test.jsx"],
       pool: "threads",
       restoreMocks: true,
     },
