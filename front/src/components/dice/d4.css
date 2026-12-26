@@ -1,0 +1,13 @@
+.new-die-wrap.d4-die {
+  position: relative;
+}
+
+.d4-die .new-die-canvas {
+  position: absolute;
+  top: -25%;
+  left: -25%;
+  width: 150%;
+  height: 150%;
+  background: transparent;
+  pointer-events: none;
+}
