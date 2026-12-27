@@ -11,7 +11,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:dice": "vitest run --config vitest.dice.config.js"
+    "test:dice": "vitest run --config vitest.dice.config.js",
+    "test:campaign": "vitest run --config vitest.campaign.config.js"
   },
   "dependencies": {
     "i18next": "^26.0.8",

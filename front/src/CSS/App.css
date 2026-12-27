@@ -62,6 +62,18 @@ body[data-theme="shadow-tech"] {
   border-radius: 14px;
 }
 
+.app.app--campaign {
+  width: 100%;
+  max-width: none;
+  min-width: 320px;
+  padding: 0;
+  border-radius: 0;
+}
+
+.app.app--campaign > .footer {
+  display: none;
+}
+
 /* Responsive tablette */
 @media (max-width: 1024px) {
   .app {

@@ -1,10 +1,14 @@
 // src/components/Layout.jsx
 import Header from "./Header";
 import Footer from "./Footer";
+import { useLocation } from "react-router-dom";
 
 function Layout({ children }) {
+  const { pathname } = useLocation();
+  const isCampaignRoute = /^\/campaigns\/[^/]+(?:\/|$)/.test(pathname);
+
   return (
-    <div className="app">
+    <div className={`app${isCampaignRoute ? " app--campaign" : ""}`}>
       <Header />
       {children}
       <Footer />

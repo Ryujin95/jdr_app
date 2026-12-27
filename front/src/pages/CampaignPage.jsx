@@ -1,5 +1,5 @@
 // src/pages/CampaignPage.jsx
-import { NavLink, Outlet, useParams, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useParams, useLocation, useNavigate } from "react-router-dom";
 import { useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import "../CSS/CampaignPage.css";
@@ -8,6 +8,7 @@ import { useNotification } from "../context/useNotification";
 import TrashPanel from "../components/TrashPanel";
 import { apiGetCampaign, apiDeleteCampaign, apiGetCampaignMembers, apiTransferCampaignMj } from "../api/api";
 import Dice3D from "../components/Dice3D.jsx";
+import CampaignShell from "../features/campaign/components/CampaignShell.jsx";
 
 export default function CampaignPage() {
   const { id } = useParams();
@@ -63,11 +64,6 @@ export default function CampaignPage() {
     localStorage.setItem("activeCampaignId", String(id));
     localStorage.setItem("activeCampaignRole", isMjInThisCampaign ? "MJ" : "Player");
   }, [id, isMjInThisCampaign]);
-
-  const campaignTitle = campaign?.title ?? `Campagne #${id}`;
-  const joinCode = campaign?.joinCode && String(campaign.joinCode).trim() !== ""
-    ? String(campaign.joinCode)
-    : "—";
 
   const handleDeleteCampaign = async () => {
     if (!token || !id || !isMjInThisCampaign || isDeleting) return;
@@ -147,79 +143,42 @@ export default function CampaignPage() {
   }, [token, id, isMjInThisCampaign, selectedUserId, members, transferLoading, t, addNotification]);
 
   return (
-    <main className="campaign">
-      <div className="campaign-head">
-        <h1 className="campaign-title">{campaignTitle}</h1>
-        <div className="campaign-invite">
-          <span className="campaign-invite-label">{t("campaign.code")}</span>
-          <code className="campaign-invite-code">{joinCode}</code>
+    <div className="campaign-workspace">
+      <CampaignShell campaign={campaign} campaignId={id} isMj={isMjInThisCampaign}>
+        <div className="campaign-live-content">
+          <div className="campaign-top-actions-row" id="campaign-dice-launcher">
+            <Dice3D campaignId={id} />
+
+            <div className="campaign-delete-button-container">
+              {isMjInThisCampaign && (
+                <>
+                  <button
+                    className="delete-campaign-button"
+                    type="button"
+                    onClick={handleDeleteCampaign}
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? t("campaign.deleting") : t("campaign.delete")}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="transfer-mj-button"
+                    onClick={openTransfer}
+                    disabled={membersLoading || transferLoading}
+                  >
+                    {t("campaign.transferMj")}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          <section className="campaign-content">
+            <Outlet context={{ campaignId: id, isMjInThisCampaign, campaign }} />
+          </section>
         </div>
-      </div>
-
-      <div className="campaign-top-actions-row">
-        <Dice3D campaignId={id} />
-
-        <div className="campaign-delete-button-container">
-          {isMjInThisCampaign && (
-            <>
-              <button
-                className="delete-campaign-button"
-                type="button"
-                onClick={handleDeleteCampaign}
-                disabled={isDeleting}
-              >
-                {isDeleting ? t("campaign.deleting") : t("campaign.delete")}
-              </button>
-
-              <button
-                type="button"
-                className="transfer-mj-button"
-                onClick={openTransfer}
-                disabled={membersLoading || transferLoading}
-              >
-                {t("campaign.transferMj")}
-              </button>
-            </>
-          )}
-        </div>
-      </div>
-
-      <div className="campaign-tabs">
-        <NavLink
-          to={`/campaigns/${id}/wall`}
-          className={({ isActive }) => `campaign-tab ${isActive ? "active" : ""}`}
-          end
-        >
-          {t("campaign.tabs.wall")}
-        </NavLink>
-
-        <NavLink
-          to={`/campaigns/${id}/characters`}
-          className={({ isActive }) => `campaign-tab ${isActive ? "active" : ""}`}
-        >
-          {t("campaign.tabs.characters")}
-        </NavLink>
-
-        <NavLink
-          to={`/campaigns/${id}/map`}
-          className={({ isActive }) => `campaign-tab ${isActive ? "active" : ""}`}
-        >
-          {t("campaign.tabs.map")}
-        </NavLink>
-
-        {isMjInThisCampaign && (
-          <NavLink
-            to={`/campaigns/${id}/createMap`}
-            className={({ isActive }) => `campaign-tab ${isActive ? "active" : ""}`}
-          >
-            {t("campaign.tabs.addMap")}
-          </NavLink>
-        )}
-      </div>
-
-      <section className="campaign-content">
-        <Outlet context={{ campaignId: id, isMjInThisCampaign, campaign }} />
-      </section>
+      </CampaignShell>
 
       <TrashPanel />
 
@@ -271,6 +230,6 @@ export default function CampaignPage() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

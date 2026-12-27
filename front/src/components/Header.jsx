@@ -1,6 +1,6 @@
 // src/components/Header.jsx
 import { useContext, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { API_URL } from "../config";
 import { AuthContext } from "../context/AuthContextObject";
@@ -9,6 +9,8 @@ import RightSidebar from "./RightSidebar.jsx";
 import "./HeaderFooter.css";
 
 function Header() {
+  const { pathname } = useLocation();
+  const isCampaignRoute = /^\/campaigns\/[^/]+(?:\/|$)/.test(pathname);
   const { isAuthenticated, user } = useContext(AuthContext);
   const [panelOpen, setPanelOpen] = useState(false);
   const { t, i18n } = useTranslation();
@@ -27,6 +29,8 @@ function Header() {
     i18n.changeLanguage(lang);
     localStorage.setItem("lang", lang);
   };
+
+  if (isCampaignRoute) return null;
 
   return (
     <header className="header">

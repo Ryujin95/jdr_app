@@ -1,9 +1,17 @@
 import { useContext } from "react";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuthContext } from "../../src/context/AuthContextObject.js";
 import { renderWithAppProviders } from "./test-utils.jsx";
 import { mockFetch } from "./fetchMock.js";
+import { cleanup } from "@testing-library/react";
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  sessionStorage.clear();
+  vi.unstubAllGlobals();
+});
 
 function jsonResponse(value, status = 200) {
   return {
@@ -33,11 +41,11 @@ function AuthControls() {
 describe("authentication session", () => {
   it("logs in, loads /me, prefetches friends, and then stores the session", async () => {
     const requests = [];
-    mockFetch(async (url, init) => {
+    const fetchMock = mockFetch(async (url, init, request) => {
       requests.push({ url, init });
 
-      if (url.endsWith("/login_check")) return jsonResponse({ token: "test-jwt" });
-      if (url.endsWith("/me")) {
+      if (request.path === "/api/login_check") return jsonResponse({ token: "test-jwt" });
+      if (request.path === "/api/me") {
         expect(init.headers.Authorization).toBe("Bearer test-jwt");
         expect(JSON.parse(localStorage.getItem("auth"))).toEqual({
           token: "test-jwt",
@@ -45,17 +53,17 @@ describe("authentication session", () => {
         });
         return jsonResponse({ id: 7, email: "player@example.test" });
       }
-      if (url.endsWith("/friends")) return jsonResponse([]);
-      if (url.endsWith("/friends/requests")) {
+      if (request.path === "/api/friends") return jsonResponse([]);
+      if (request.path === "/api/friends/requests") {
         return jsonResponse({ incoming: [], outgoing: [] });
       }
 
       throw new Error(`Unexpected test request: ${url}`);
     }, [
-      { url: "/login_check", method: "POST" },
-      "/me",
-      "/friends",
-      "/friends/requests",
+      { method: "POST", path: "/api/login_check", body: { email: "player@example.test", password: "secret" } },
+      { method: "GET", path: "/api/me", headers: { authorization: "Bearer test-jwt" } },
+      { method: "GET", path: "/api/friends", headers: { authorization: "Bearer test-jwt" } },
+      { method: "GET", path: "/api/friends/requests", headers: { authorization: "Bearer test-jwt" } },
     ]);
 
     renderWithAppProviders(<AuthControls />);
@@ -80,6 +88,7 @@ describe("authentication session", () => {
       token: "test-jwt",
       user: { id: 7, email: "player@example.test" },
     });
+    fetchMock.assertComplete();
   });
 
   it("restores a stored session from /me and clears it on logout", async () => {
@@ -87,12 +96,16 @@ describe("authentication session", () => {
       token: "saved-jwt",
       user: { id: 7, email: "old@example.test" },
     }));
-    const fetchMock = mockFetch(async (url) => {
-      if (url.endsWith("/me")) return jsonResponse({ id: 7, email: "player@example.test" });
-      if (url.endsWith("/friends")) return jsonResponse([]);
-      if (url.endsWith("/friends/requests")) return jsonResponse({ incoming: [], outgoing: [] });
-      throw new Error(`Unexpected test request: ${url}`);
-    }, ["/me", "/friends", "/friends/requests"]);
+    const fetchMock = mockFetch(async (_url, _init, request) => {
+      if (request.path === "/api/me") return jsonResponse({ id: 7, email: "player@example.test" });
+      if (request.path === "/api/friends") return jsonResponse([]);
+      if (request.path === "/api/friends/requests") return jsonResponse({ incoming: [], outgoing: [] });
+      throw new Error(`Unexpected test request: ${request.method} ${request.path}`);
+    }, [
+      { method: "GET", path: "/api/me", headers: { authorization: "Bearer saved-jwt" } },
+      { method: "GET", path: "/api/friends", headers: { authorization: "Bearer saved-jwt" } },
+      { method: "GET", path: "/api/friends/requests", headers: { authorization: "Bearer saved-jwt" } },
+    ]);
 
     renderWithAppProviders(<AuthControls />);
 
@@ -105,6 +118,7 @@ describe("authentication session", () => {
       token: "saved-jwt",
       user: { id: 7, email: "player@example.test" },
     });
+    fetchMock.assertComplete();
 
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(screen.getByLabelText("Session token").textContent).toBe("none");
@@ -116,11 +130,14 @@ describe("authentication session", () => {
       token: "expired-jwt",
       user: { id: 7, email: "player@example.test" },
     }));
-    mockFetch(async () => jsonResponse({ message: "Unauthorized" }, 401), ["/me"]);
+    const fetchMock = mockFetch(async () => jsonResponse({ message: "Unauthorized" }, 401), [
+      { method: "GET", path: "/api/me", headers: { authorization: "Bearer expired-jwt" } },
+    ]);
 
     renderWithAppProviders(<AuthControls />);
 
     await waitFor(() => expect(screen.getByLabelText("Session token").textContent).toBe("none"));
     expect(localStorage.getItem("auth")).toBeNull();
+    fetchMock.assertComplete();
   });
 });

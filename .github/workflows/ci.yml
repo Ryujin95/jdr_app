@@ -73,6 +73,9 @@ jobs:
       - name: Run frontend tests
         run: node --test tests/*.test.js
 
+      - name: Run campaign and session UI tests
+        run: npm run test:campaign
+
       - name: Run ESLint
         run: npm run lint
 

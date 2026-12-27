@@ -161,6 +161,28 @@
   },
   "campaign": {
     "code": "Code de la partie",
+    "journal": {
+      "title": "Journal de campagne",
+      "untitled": "Campagne",
+      "theme": "Thème",
+      "participants": "Participants"
+    },
+    "header": {
+      "label": "Campagne",
+      "tagline": "Plateforme de jeu de rôle",
+      "openCampaigns": "Mes campagnes",
+      "openFriends": "Ouvrir les amis et les demandes",
+      "diceLauncher": "Accéder au lanceur de dés",
+      "manageMaps": "Gestion des cartes",
+      "language": "Langue",
+      "gm": "MJ",
+      "player": "Joueur"
+    },
+    "navigation": {
+      "wall": "Communication",
+      "characters": "Personnages",
+      "map": "Carte"
+    },
     "delete": "Supprimer la campagne",
     "deleting": "Suppression...",
     "deleteConfirm": "Tu veux vraiment supprimer cette campagne ? Cette action est définitive.",

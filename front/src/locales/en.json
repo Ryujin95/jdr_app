@@ -160,6 +160,28 @@
   },
   "campaign": {
     "code": "Game code",
+    "journal": {
+      "title": "Campaign journal",
+      "untitled": "Campaign",
+      "theme": "Theme",
+      "participants": "Participants"
+    },
+    "header": {
+      "label": "Campaign",
+      "tagline": "Role-playing platform",
+      "openCampaigns": "My campaigns",
+      "openFriends": "Open friends and requests",
+      "diceLauncher": "Go to the dice launcher",
+      "manageMaps": "Map tools",
+      "language": "Language",
+      "gm": "GM",
+      "player": "Player"
+    },
+    "navigation": {
+      "wall": "Communication",
+      "characters": "Characters",
+      "map": "Map"
+    },
     "delete": "Delete campaign",
     "deleting": "Deleting...",
     "deleteConfirm": "Are you sure you want to delete this campaign? This action is permanent.",
