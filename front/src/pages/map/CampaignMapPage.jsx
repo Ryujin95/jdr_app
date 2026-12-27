@@ -1,5 +1,5 @@
 // src/pages/map/CampaignMapPage.jsx
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import { useContext, useEffect, useMemo, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { API_URL } from "../../config";
@@ -10,6 +10,7 @@ import ZoneZoomOverlay from "../../components/ZoneZoomOverlay";
 import MapCanvas from "./components/MapCanvas";
 import MapCreateLocationPanel from "./components/MapCreateLocationPanel";
 import MapDeleteLocationPanel from "./components/MapDeleteLocationPanel";
+import MapContextMenu from "./components/MapContextMenu.jsx";
 import { makeResolveUrl } from "./utils/resolveUrl";
 import { useCampaignMapData } from "./hooks/useCampaignMapData";
 import { useZoneEditor } from "./hooks/useZoneEditor";
@@ -28,6 +29,7 @@ export default function CampaignMapPage() {
   const campaignId = outlet?.campaignId ? String(outlet.campaignId) : null;
   const isMjInThisCampaign = !!outlet?.isMjInThisCampaign;
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const { token } = useContext(AuthContext);
 
@@ -35,6 +37,7 @@ export default function CampaignMapPage() {
   const [panel, setPanel] = useState(null);
   const [zoomZone, setZoomZone] = useState(null);
   const [draggedCharacter, setDraggedCharacter] = useState(null);
+  const [contextMenu, setContextMenu] = useState(null);
 
   const resolveUrl = useMemo(() => makeResolveUrl(API_URL), []);
 
@@ -79,6 +82,28 @@ export default function CampaignMapPage() {
     setZoomZone(null);
     await refreshZones();
   }, [refreshZones]);
+
+  const openMapContextMenu = useCallback(({ clientX, clientY, zoneId }) => {
+    const zone = zoneId ? zones.find((item) => String(item.id) === String(zoneId)) || null : null;
+    setContextMenu({ x: clientX, y: clientY, zone });
+  }, [zones]);
+
+  const closeContextMenu = useCallback(() => setContextMenu(null), []);
+
+  const contextActions = useMemo(() => {
+    if (!contextMenu) return [];
+    if (contextMenu.zone) {
+      return [
+        { id: "open-zone", label: t("map.context.openZone"), onSelect: () => openZoneZoom(contextMenu.zone) },
+        { id: "edit-zones", label: t("map.context.editZones"), onSelect: () => setIsEditing(true) },
+      ];
+    }
+    return [
+      { id: "create-location", label: t("map.context.createLocation"), onSelect: () => setPanel("create") },
+      { id: "edit-zones", label: t("map.context.editZones"), onSelect: () => setIsEditing(true) },
+      { id: "campaign-settings", label: t("map.context.campaignSettings"), onSelect: () => navigate(`/campaigns/${encodeURIComponent(campaignId)}/settings`) },
+    ];
+  }, [contextMenu, t, openZoneZoom, navigate, campaignId]);
 
   const handleCharacterDragStart = useCallback((character, fromZone) => {
     setDraggedCharacter({ id: character?.id, fromZoneId: fromZone?.id ?? null });
@@ -217,8 +242,19 @@ export default function CampaignMapPage() {
           onZonePointerMove={onZonePointerMove}
           onZonePointerUp={onZonePointerUp}
           onZoneOpen={openZoneZoom}
+          onMapContextMenu={openMapContextMenu}
           onCharacterDragStart={handleCharacterDragStart}
           onCharacterDropOnZone={handleCharacterDropOnZone}
+        />
+      )}
+
+      {contextMenu && isMjInThisCampaign && !isEditing && (
+        <MapContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          label={contextMenu.zone?.name || contextMenu.zone?.locationName || t("map.context.title")}
+          actions={contextActions}
+          onClose={closeContextMenu}
         />
       )}
 

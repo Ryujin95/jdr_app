@@ -12,7 +12,10 @@ import { resolveCampaignTheme } from "../../src/features/campaign/themes/campaig
 import { AuthContext } from "../../src/context/AuthContextObject.js";
 import { NotificationContext } from "../../src/context/NotificationContextObject.js";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  delete document.body.dataset.theme;
+});
 
 describe("Cyberpunk campaign visual reference", () => {
   it("hides the currently displayed section from campaign navigation", () => {
@@ -64,6 +67,7 @@ describe("Cyberpunk campaign visual reference", () => {
   });
 
   it("routes campaign navigation and removes the currently active bubble", () => {
+    document.body.dataset.theme = "dark-fantasy";
     render(
       <I18nextProvider i18n={i18n}>
         <AuthContext.Provider value={{ isAuthenticated: true, user: { username: "Sol" } }}>
@@ -89,7 +93,9 @@ describe("Cyberpunk campaign visual reference", () => {
     expect(navigation.queryByRole("link", { name: "Communication" })).toBeNull();
     expect(navigation.getByRole("link", { name: "Personnages" }).getAttribute("href")).toBe("/campaigns/5/characters");
     expect(navigation.getByRole("link", { name: "Carte" }).getAttribute("href")).toBe("/campaigns/5/map");
-    expect(navigation.getByRole("link", { name: "Gestion des cartes" }).getAttribute("href")).toBe("/campaigns/5/createMap");
+    expect(navigation.getByRole("link", { name: "Paramètres" }).getAttribute("href")).toBe("/campaigns/5/settings");
+    expect(document.querySelector(".cp-live-campaign").dataset.campaignTheme).toBe("cyberpunk");
+    expect(document.body.dataset.theme).toBe("dark-fantasy");
     expect(screen.getByRole("complementary", { name: "Journal de campagne" })).toBeTruthy();
     expect(screen.getAllByText("Night City")).toHaveLength(2);
     expect(screen.getAllByText("Cyberpunk 2077")).toHaveLength(2);
@@ -108,11 +114,12 @@ describe("Cyberpunk campaign visual reference", () => {
   it("selects only the implemented Cyberpunk skin and does not infer a campaign theme", () => {
     expect(resolveCampaignTheme("Cyberpunk 2077").id).toBe("cyberpunk");
     expect(resolveCampaignTheme("cyberpunk").assets).toBe("cyberpunk");
+    expect(resolveCampaignTheme("cyber").id).toBe("cyberpunk");
     expect(resolveCampaignTheme("Fantasy").id).toBe("generic");
     expect(resolveCampaignTheme(null).id).toBe("generic");
   });
 
-  it("keeps map-management navigation limited to a campaign GM", () => {
+  it("shows common settings navigation to members while individual actions remain permission-gated", () => {
     render(
       <I18nextProvider i18n={i18n}>
         <MemoryRouter initialEntries={["/campaigns/5/wall"]}>
@@ -121,8 +128,8 @@ describe("Cyberpunk campaign visual reference", () => {
       </I18nextProvider>
     );
 
-    expect(screen.queryByRole("link", { name: "Gestion des cartes" })).toBeNull();
-    expect(screen.getByRole("navigation", { name: "Navigation de campagne" }).querySelectorAll("a")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: "Paramètres" })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Navigation de campagne" }).querySelectorAll("a")).toHaveLength(3);
   });
 
   it("keeps the existing global header off campaign routes only", () => {

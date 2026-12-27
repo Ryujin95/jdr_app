@@ -1,11 +1,14 @@
 // src/pages/CharacterEditPage.jsx
 import { useCallback, useEffect, useMemo, useState, useContext } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { API_URL } from "../config";
 import { AuthContext } from "../context/AuthContextObject";
 import { useNotification } from "../context/useNotification";
 import { buildCharacterUpdateFields } from "../characterUpdatePayload";
+import CharacterIdentityFields from "../features/campaign/components/CharacterIdentityFields.jsx";
+import CharacterNarrativeFields from "../features/campaign/components/CharacterNarrativeFields.jsx";
+import CampaignShell from "../features/campaign/components/CampaignShell.jsx";
 import {
   apiGetAdminCharacter,
   apiUpdateCharacter,
@@ -18,6 +21,7 @@ import "../CSS/CharacterEdit.css";
 
 function CharacterEditPage() {
   const { id } = useParams();
+  const { state: navigationState } = useLocation();
   const { token } = useContext(AuthContext);
   const { addNotification } = useNotification();
   const navigate = useNavigate();
@@ -445,7 +449,7 @@ function CharacterEditPage() {
     );
   }
 
-  return (
+  const content = (
     <div className="character-edit-page">
       <button
         className="edit-back-button"
@@ -462,157 +466,38 @@ function CharacterEditPage() {
         className="edit-form"
         onSubmit={onSubmit}
       >
-        <div className="edit-grid">
-          <label className="edit-field">
-            <span>
-              {t("characterEdit.nickname")}
-            </span>
+        <CharacterIdentityFields
+          value={form}
+          onChange={onChange}
+          ownerCandidates={ownerCandidates}
+          membersLoading={membersLoading}
+          labels={{
+            nickname: t("characterEdit.nickname"),
+            firstname: t("characterEdit.firstname"),
+            lastname: t("characterEdit.lastname"),
+            age: t("characterEdit.age"),
+            clan: t("characterEdit.clan"),
+            isPlayer: t("characterEdit.playerCharacter"),
+            ownerUserId: t("characterEdit.assignPlayer"),
+            loading: t("characterEdit.loading"),
+            choosePlayer: t("characterEdit.choosePlayer"),
+          }}
+        />
 
-            <input
-              name="nickname"
-              value={form.nickname}
-              onChange={onChange}
-              required
-            />
-          </label>
-
-          <label className="edit-field">
-            <span>
-              {t("characterEdit.firstname")}
-            </span>
-
-            <input
-              name="firstname"
-              value={form.firstname}
-              onChange={onChange}
-            />
-          </label>
-
-          <label className="edit-field">
-            <span>
-              {t("characterEdit.lastname")}
-            </span>
-
-            <input
-              name="lastname"
-              value={form.lastname}
-              onChange={onChange}
-            />
-          </label>
-
-          <label className="edit-field">
-            <span>{t("characterEdit.age")}</span>
-
-            <input
-              name="age"
-              value={form.age}
-              onChange={onChange}
-              inputMode="numeric"
-            />
-          </label>
-
-          <label className="edit-field">
-            <span>{t("characterEdit.clan")}</span>
-
-            <input
-              name="clan"
-              value={form.clan}
-              onChange={onChange}
-            />
-          </label>
-
-          <label className="edit-field edit-checkbox">
-            <input
-              type="checkbox"
-              name="isPlayer"
-              checked={form.isPlayer}
-              onChange={onChange}
-            />
-
-            <span>
-              {t("characterEdit.playerCharacter")}
-            </span>
-          </label>
-        </div>
-
-        {form.isPlayer && (
-          <label className="edit-field">
-            <span>
-              {t("characterEdit.assignPlayer")}
-            </span>
-
-            <select
-              name="ownerUserId"
-              value={form.ownerUserId || ""}
-              onChange={onChange}
-              disabled={membersLoading}
-            >
-              <option value="">
-                {membersLoading
-                  ? t("characterEdit.loading")
-                  : t("characterEdit.choosePlayer")}
-              </option>
-
-              {ownerCandidates.map((m) => {
-                const uid = m.userId ?? m.id;
-
-                if (!uid) return null;
-
-                return (
-                  <option
-                    key={String(uid)}
-                    value={String(uid)}
-                  >
-                    {m.username ||
-                      m.email ||
-                      `User #${uid}`}
-                  </option>
-                );
-              })}
-            </select>
-          </label>
-        )}
-
-        {[
-          "biography",
-          "strengths",
-          "weaknesses",
-          "secret",
-        ].map((field) => (
-          <label
-            key={field}
-            className="edit-field"
-          >
-            <div className="knowledge-field-header">
-              <span>{fieldLabel(field)}</span>
-
-              <button
-                type="button"
-                className="knowledge-btn"
-                onClick={() =>
-                  openVisibilityModal(field)
-                }
-                disabled={
-                  membersLoading || !campaignId
-                }
-              >
-                {t("characterEdit.visibility")}
-              </button>
-            </div>
-
-            <textarea
-              name={field}
-              value={form[field]}
-              onChange={onChange}
-              rows={
-                field === "biography" ||
-                field === "secret"
-                  ? 5
-                  : 4
-              }
-            />
-          </label>
-        ))}
+        <CharacterNarrativeFields
+          value={form}
+          onChange={onChange}
+          labels={{
+            biography: fieldLabel("biography"),
+            strengths: fieldLabel("strengths"),
+            weaknesses: fieldLabel("weaknesses"),
+            secret: fieldLabel("secret"),
+            visibility: t("characterEdit.visibility"),
+          }}
+          onVisibilityChange={openVisibilityModal}
+          membersLoading={membersLoading}
+          campaignId={campaignId}
+        />
 
         <div className="edit-media">
           <div className="edit-media-block">
@@ -783,6 +668,20 @@ function CharacterEditPage() {
       )}
     </div>
   );
+
+  if (navigationState?.campaign && navigationState?.campaignId) {
+    return (
+      <CampaignShell
+        campaign={navigationState.campaign}
+        campaignId={navigationState.campaignId}
+        isMj={Boolean(navigationState.isMjInThisCampaign)}
+      >
+        {content}
+      </CampaignShell>
+    );
+  }
+
+  return content;
 }
 
 export default CharacterEditPage;

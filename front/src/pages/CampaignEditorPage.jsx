@@ -3,6 +3,8 @@ import { useContext, useEffect, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { AuthContext } from "../context/AuthContextObject";
 import { createCharacter } from "../api/charactersApi";
+import CharacterIdentityFields from "../features/campaign/components/CharacterIdentityFields.jsx";
+import CharacterNarrativeFields from "../features/campaign/components/CharacterNarrativeFields.jsx";
 import "../CSS/Editor.css";
 
 function CampaignEditorPage({ onClose, onCreated, embed = false }) {
@@ -51,6 +53,30 @@ function CampaignEditorPage({ onClose, onCreated, embed = false }) {
     }
     setAvatarFile(file);
     setAvatarPreview(URL.createObjectURL(file));
+  };
+
+  const handleIdentityChange = (event) => {
+    const { name, type, checked, value } = event.target;
+    const nextValue = type === "checkbox" ? checked : value;
+    const setters = {
+      firstname: setFirstname,
+      lastname: setLastname,
+      nickname: setNickname,
+      age: setAge,
+      clan: setClan,
+      isPlayer: setIsPlayer,
+    };
+    setters[name]?.(nextValue);
+  };
+
+  const handleNarrativeChange = (event) => {
+    const setters = {
+      biography: setBiography,
+      strengths: setStrengths,
+      weaknesses: setWeaknesses,
+      secret: setSecret,
+    };
+    setters[event.target.name]?.(event.target.value);
   };
 
   const resetCharacterForm = () => {
@@ -138,64 +164,35 @@ function CampaignEditorPage({ onClose, onCreated, embed = false }) {
       <form className="character-form" onSubmit={handleSubmitCharacter}>
         <div className="form-section">
           <h2>Identité du personnage</h2>
-
-          <div className="form-row">
-            <label>
-              Prénom
-              <input type="text" value={firstname} onChange={(e) => setFirstname(e.target.value)} />
-            </label>
-            <label>
-              Nom
-              <input type="text" value={lastname} onChange={(e) => setLastname(e.target.value)} />
-            </label>
-          </div>
-
-          <div className="form-row">
-            <label>
-              Surnom (obligatoire)
-              <input type="text" value={nickname} onChange={(e) => setNickname(e.target.value)} required />
-            </label>
-            <label>
-              Âge
-              <input type="number" min="0" value={age} onChange={(e) => setAge(e.target.value)} />
-            </label>
-          </div>
-
-          <div className="form-row">
-            <label>
-              Clan
-              <input type="text" value={clan} onChange={(e) => setClan(e.target.value)} placeholder="Ex: Groupe de la prison" />
-            </label>
-            <label className="checkbox-label">
-              <input type="checkbox" checked={isPlayer} onChange={(e) => setIsPlayer(e.target.checked)} />
-              Personnage joueur
-            </label>
-          </div>
+          <CharacterIdentityFields
+            layout="create"
+            value={{ firstname, lastname, nickname, age, clan, isPlayer }}
+            onChange={handleIdentityChange}
+            labels={{
+              firstname: "Prénom",
+              lastname: "Nom",
+              nickname: "Surnom (obligatoire)",
+              age: "Âge",
+              clan: "Clan",
+              clanPlaceholder: "Ex: Groupe de la prison",
+              isPlayer: "Personnage joueur",
+            }}
+          />
         </div>
 
-        <div className="form-section">
-          <h2>Histoire et personnalité</h2>
-          <label>
-            Biographie
-            <textarea value={biography} onChange={(e) => setBiography(e.target.value)} rows={5} />
-          </label>
-          <label>
-            Points forts
-            <textarea value={strengths} onChange={(e) => setStrengths(e.target.value)} rows={3} />
-          </label>
-          <label>
-            Points faibles
-            <textarea value={weaknesses} onChange={(e) => setWeaknesses(e.target.value)} rows={3} />
-          </label>
-        </div>
-
-        <div className="form-section">
-          <h2>Secret</h2>
-          <label>
-            Secret principal
-            <textarea value={secret} onChange={(e) => setSecret(e.target.value)} rows={3} />
-          </label>
-        </div>
+        <CharacterNarrativeFields
+          layout="create"
+          value={{ biography, strengths, weaknesses, secret }}
+          onChange={handleNarrativeChange}
+          labels={{
+            storyTitle: "Histoire et personnalité",
+            secretTitle: "Secret",
+            biography: "Biographie",
+            strengths: "Points forts",
+            weaknesses: "Points faibles",
+            secret: "Secret principal",
+          }}
+        />
 
         <div className="form-section">
           <h2>Avatar</h2>

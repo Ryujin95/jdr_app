@@ -59,10 +59,10 @@ if ($LASTEXITCODE -ne 0 -or $databaseCheck -notmatch '\bjdr_app\b') {
     throw 'The configured local database could not be verified as jdr_app. No server was started.'
 }
 
-if (-not (Test-ManagedListener $backendPort $backendMarker 'php\.exe.*-S 127\.0\.0\.1:8001.*public/index\.php')) {
+if (-not (Test-ManagedListener $backendPort $backendMarker 'php\.exe.*-S 127\.0\.0\.1:8001.*public/dev-router\.php')) {
     $backendOut = Join-Path $env:TEMP 'storyforge-refonte-backend.out.log'
     $backendErr = Join-Path $env:TEMP 'storyforge-refonte-backend.err.log'
-    $backendProcess = Start-Process -FilePath $php -ArgumentList @('-S', "127.0.0.1:$backendPort", '-t', 'public', 'public/index.php') -WorkingDirectory $backend -WindowStyle Hidden -RedirectStandardOutput $backendOut -RedirectStandardError $backendErr -PassThru
+    $backendProcess = Start-Process -FilePath $php -ArgumentList @('-S', "127.0.0.1:$backendPort", '-t', 'public', 'public/dev-router.php') -WorkingDirectory $backend -WindowStyle Hidden -RedirectStandardOutput $backendOut -RedirectStandardError $backendErr -PassThru
     [IO.File]::WriteAllText($backendMarker, [string]$backendProcess.Id, [Text.UTF8Encoding]::new($false))
     Wait-ListeningPort $backendPort
 }

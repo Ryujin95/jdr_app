@@ -9,7 +9,7 @@ export default function CampaignShell({ campaign, campaignId, isMj, children }) 
   const theme = resolveCampaignTheme(campaign?.theme);
 
   return (
-    <div className="cp-live-campaign">
+    <div className="cp-live-campaign" data-campaign-theme={theme.id}>
       <CampaignHeader campaign={campaign} campaignId={campaignId} isMj={isMj} />
       <div className="cp-stage cp-live-frame" data-campaign-theme={theme.id}>
         <main className="cp-scene">

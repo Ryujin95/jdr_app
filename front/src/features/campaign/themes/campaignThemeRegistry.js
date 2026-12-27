@@ -18,6 +18,8 @@ export function resolveCampaignTheme(theme) {
     .trim()
     .toLowerCase();
 
-  if (normalizedTheme.includes("cyberpunk")) return campaignThemeRegistry.cyberpunk;
+  if (normalizedTheme === "cyber" || normalizedTheme.includes("cyberpunk")) {
+    return campaignThemeRegistry.cyberpunk;
+  }
   return campaignThemeRegistry.generic;
 }

@@ -180,7 +180,30 @@
     "navigation": {
       "wall": "Communication",
       "characters": "Characters",
-      "map": "Map"
+      "map": "Map",
+      "settings": "Settings"
+    },
+    "settings": {
+      "eyebrow": "Campaign management",
+      "title": "Settings",
+      "membershipEyebrow": "Membership",
+      "membershipTitle": "Campaign access",
+      "inviteCodeTitle": "Invitation code",
+      "inviteCodeDescription": "Share this code with players allowed to join this campaign.",
+      "leaveTitle": "Leave campaign",
+      "leaveDescription": "You will leave the campaign and it will no longer appear in your campaigns.",
+      "leaveButton": "Leave campaign",
+      "leaving": "Leaving...",
+      "campaignEyebrow": "Responsibility",
+      "campaignTitle": "Campaign and members",
+      "transferDescription": "Transfer the game master role to a member of this campaign.",
+      "loadPlayers": "Choose a player",
+      "transferTarget": "New game master",
+      "deletePermanentTitle": "Permanently delete campaign",
+      "deletePermanentDescription": "The current service permanently deletes the campaign. Check its dependencies before confirming.",
+      "mapsEyebrow": "Territory",
+      "mapsTitle": "Campaign maps",
+      "mjOnly": "These settings are reserved for this campaign’s game master."
     },
     "delete": "Delete campaign",
     "deleting": "Deleting...",
@@ -199,6 +222,7 @@
       "submit": "Transfer",
       "loading": "Transferring…",
       "success": "GM role transferred.",
+      "player": "this player",
       "noPlayers": "No players available. At least 1 Player is needed in the campaign.",
       "error": "Unable to transfer GM role."
     }
@@ -345,7 +369,14 @@
     "sendToTrash": "Send to trash",
     "locationTrashed": "Location sent to trash.",
     "noLocation": "No location",
-    "locationExists": "This location already exists. Choose another name."
+    "locationExists": "This location already exists. Choose another name.",
+    "context": {
+      "title": "Map actions",
+      "openZone": "Open this zone",
+      "editZones": "Edit zones",
+      "createLocation": "Create a location",
+      "campaignSettings": "Campaign settings"
+    }
   },
   "trash": {
     "title": "Trash",

@@ -165,7 +165,13 @@ function CampaignCharactersPage() {
                   affinityType={rel?.type ?? null}
                   onOpen={() => handleOpenCard(char.id)}
                   onDoubleClick={() => navigate(`/transition-video/${char.id}`)}
-                  onEdit={() => navigate(`/characters/${char.id}/edit`)}
+                  onEdit={() => navigate(`/characters/${char.id}/edit`, {
+                    state: {
+                      campaignId: String(campaignId),
+                      campaign: outlet.campaign,
+                      isMjInThisCampaign: isOwner,
+                    },
+                  })}
                   onTrash={async () => {
                     if (!window.confirm(t("characters.trashConfirm"))) return;
                     await sendToTrash(char.id);

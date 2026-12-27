@@ -37,6 +37,15 @@
   width: min(92vw, 1672px);
   margin: clamp(12px, 1.65vw, 32px) auto;
 }
+/* A campaign skin is independent from the persistent profile preference.
+   This scoped body rule applies only while a Cyberpunk campaign is mounted. */
+body:has(.cp-live-campaign[data-campaign-theme="cyberpunk"]) {
+  background-color: #080b12;
+  background-image: linear-gradient(180deg, #090b12a6, #090b12a6), url("./art/stage.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
 .cp-live-header {
   min-height: calc(var(--cp-live-unit) * 5.1);
   gap: calc(var(--cp-live-unit) * 1.2);
@@ -104,6 +113,33 @@
 .cp-live-journal-meta > div { display: block; padding: 0 0 .45cqw; border-bottom: 1px solid #553d2d7a; }
 .cp-live-journal-meta dt { display: block; font-weight: 700; }
 .cp-live-journal-meta dd { margin: .15em 0 0; overflow-wrap: anywhere; }
+.cp-settings-page { display: grid; gap: clamp(14px, 1.2cqw, 22px); }
+.cp-settings-heading { padding-bottom: .75cqw; border-bottom: 1px solid #45eafa55; }
+.cp-settings-heading > span, .cp-settings-section-heading span { color: #45eafa; font-size: .76em; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.cp-settings-heading h1 { margin: .2em 0; color: #f2fbff; font-size: clamp(20px, 1.55cqw, 30px); }
+.cp-settings-heading p { margin: 0; color: #b7c8d3; }
+.cp-settings-section { min-width: 0; padding: clamp(12px, 1.2cqw, 22px); border: 1px solid #45eafa45; border-radius: 12px; background: linear-gradient(125deg, #071522ed, #181024ed); box-shadow: inset 0 0 22px #0bd4ff0d; }
+.cp-settings-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cp-settings-section-heading h2 { margin: .2em 0 0; color: #f1f8fb; font-size: clamp(16px, 1.2cqw, 23px); }
+.cp-settings-actions { display: grid; gap: 10px; }
+.cp-settings-action { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px; border: 1px solid #50d7f43d; border-radius: 10px; background: #05111de0; }
+.cp-settings-action h3 { margin: 0 0 5px; font-size: 15px; color: #eafaff; }
+.cp-settings-action p { margin: 0; color: #b6c4cd; font-size: 13px; }
+.cp-settings-transfer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.cp-settings-transfer-controls select { min-height: 36px; border: 1px solid #49ddef66; border-radius: 7px; padding: 0 9px; color: #eefaff; background: #081522; }
+.cp-settings-select-label { color: #b9dbe6; font-size: 12px; }
+.cp-settings-button { min-height: 36px; padding: 0 12px; border: 1px solid #45eafa9c; border-radius: 7px; color: #e8fbff; background: linear-gradient(120deg, #073547, #101c31); font-weight: 750; }
+.cp-settings-button:hover:not(:disabled) { box-shadow: 0 0 14px #45eafa4d; }
+.cp-settings-button:disabled { opacity: .6; cursor: wait; }
+.cp-settings-button--danger { border-color: #ff6d68a6; color: #fff0ec; background: linear-gradient(120deg, #64201c, #27131b); }
+.cp-settings-error, .cp-settings-denied { padding: 11px 13px; border: 1px solid #ff6e6e9c; border-radius: 8px; color: #ffe5e5; background: #541c28c9; }
+.cp-settings-invite-code { display: inline-flex; align-items: center; min-height: 38px; padding: 8px 13px; border: 1px solid #45eafa9c; border-radius: 9px; color: #e9fcff; background: #07131de8; font: 700 1rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; user-select: all; }
+.cp-settings-section .campaign-map-create { max-width: none; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.cp-settings-section .campaign-map-create-title { color: #eafaff; }
+@media (max-width: 760px) {
+  .cp-settings-action { align-items: stretch; flex-direction: column; }
+  .cp-settings-transfer-controls { justify-content: flex-start; }
+}
 .cp-live-frame[data-campaign-theme="generic"] { background-image: linear-gradient(110deg, #121923f2, #1d2027e8 52%, #101823f2); }
 .cp-live-frame[data-campaign-theme="generic"] .cp-journal,
 .cp-live-frame[data-campaign-theme="generic"] + .cp-live-route .cp-terminal { background-image: linear-gradient(100deg, #171d25e8, #29252ae8); }
@@ -746,3 +782,49 @@
   .cp-nav-tile { transition: none; }
   .cp-nav-tile:not(.is-active):hover { transform: none; }
 }
+
+/* Campaign character routes use the same neon metal surfaces as the campaign shell. */
+.cp-live-route-content .characters-page { min-height: 0; padding: 0; color: #eefaff; }
+.cp-live-route-content .characters-page-header { align-items: flex-start; margin-bottom: 12px; }
+.cp-live-route-content .characters-page-title { margin: 0; color: #eefaff; }
+.cp-live-route-content .clan-section { margin-top: 14px; }
+.cp-live-route-content .clan-title { color: #77edff; text-shadow: 0 0 12px #00d9ff35; }
+.cp-live-route-content .clan-section + .clan-section { border-color: #45eafa35; padding-top: 14px; }
+.cp-live-route-content .characters-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 12px; }
+.cp-live-route-content .character-card { border-color: #35daf04d; background: linear-gradient(140deg, #0b1824f2, #161322f2); box-shadow: inset 0 0 18px #25e3ff0b, 0 7px 20px #0006; }
+.cp-live-route-content .character-card:nth-child(even) { border-color: #e848ce54; }
+.cp-live-route-content .character-card:hover { border-color: #55efff; box-shadow: 0 0 18px #13cde833, 0 12px 24px #0008; }
+.cp-live-route-content .character-card.open { border-color: #f9bf4e; }
+.cp-live-route-content .character-avatar { border-color: #47e5f1; box-shadow: 0 0 12px #1bcce53d; }
+.cp-live-route-content .character-card:nth-child(even) .character-avatar { border-color: #f15cdb; }
+.cp-live-route-content .character-nickname { color: #f5fbff; }
+.cp-live-route-content .character-name, .cp-live-route-content .character-age { color: #a9bfce; }
+.cp-live-route-content .character-edit-button { border: 1px solid #45eafa88; color: #effcff; background: #073345; }
+.cp-live-route-content .character-trash-button { border: 1px solid #ef7c7199; }
+.cp-live-route-content .character-form-page--embed { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.cp-live-route-content .character-form-page--embed h1 { color: #f1fbff; }
+.cp-live-route-content .character-form-page--embed .form-section { border-color: #45eafa44; background: linear-gradient(135deg, #091824, #171320); }
+.cp-live-route-content .character-form-page--embed .character-form input[type="text"],
+.cp-live-route-content .character-form-page--embed .character-form input[type="number"],
+.cp-live-route-content .character-form-page--embed .character-form select,
+.cp-live-route-content .character-form-page--embed .character-form textarea { border-color: #45eafa55; background: #07131e; }
+.cp-live-route-content .character-edit-page { max-width: none; margin: 0; padding: 0; color: #effaff; }
+.cp-live-route-content .edit-title { color: #f1fbff; }
+.cp-live-route-content .edit-form { max-width: none; margin: 12px 0; border-color: #45eafa4d; background: linear-gradient(135deg, #071723f2, #171321f2); }
+.cp-live-route-content .edit-field input,
+.cp-live-route-content .edit-field textarea,
+.cp-live-route-content .edit-field select { border-color: #45eafa55; background: #06121c; }
+.cp-live-route-content .edit-back-button { margin-bottom: 10px; }
+.cp-live-route-content .modal-content--large { background: #080f19; border: 1px solid #45eafa66; box-shadow: 0 0 32px #05d8f52b; }
+.cp-live-route-content .map-page { max-width: none; min-height: 0; padding: 0; color: #eefaff; }
+.cp-live-route-content .map-title { margin: 0; color: #eefaff; text-shadow: 0 0 10px #0bd4ff2e; }
+.cp-live-route-content .map-header { gap: 10px; }
+.cp-live-route-content .map-container { border-color: #45eafa55; background: #06121c; box-shadow: 0 0 22px #07d3f327, 0 14px 28px #0008; }
+.cp-live-route-content .map-tab { border-color: #45eafa4d; background: #081522; }
+.cp-live-route-content .map-tab.active { border-color: #45eafa; background: linear-gradient(120deg, #07526a, #12253c); box-shadow: 0 0 12px #05d7ed38; }
+.cp-live-route-content .map-edit-btn { border-color: #45eafa66; color: #eafaff; background: linear-gradient(120deg, #073547, #101c31); }
+.cp-live-route-content .map-edit-btn.active { border-color: #f0ad42; background: linear-gradient(120deg, #563314, #342016); }
+.campaign-map-context-menu { position: fixed; z-index: 6000; width: min(224px, calc(100vw - 16px)); padding: 7px; border: 1px solid #49e5f4b8; border-radius: 10px; background: linear-gradient(140deg, #071522fa, #181323fa); box-shadow: 0 14px 40px #000b, 0 0 16px #10d8f534; color: #effcff; }
+.campaign-map-context-title { margin: 3px 8px 7px; overflow: hidden; color: #87edff; font-size: 12px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.campaign-map-context-menu button { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; color: #effcff; background: transparent; text-align: left; }
+.campaign-map-context-menu button:hover, .campaign-map-context-menu button:focus-visible { outline: none; background: #0c4660; }

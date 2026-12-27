@@ -20,7 +20,7 @@ Depuis PowerShell à la racine du worktree :
 .\start-dev.ps1
 ```
 
-Le script vérifie les prérequis, confirme par une requête SQL en lecture seule que la connexion pointe sur `jdr_app`, démarre seulement les serveurs manquants et contrôle la page Vite, l’accès non authentifié à `/api/me` (401) et la route de connexion avec un corps vide (400/401). Il ne crée pas de compte, n’envoie pas d’identifiants, ne lance aucune migration et ne modifie pas le schéma.
+Le script vérifie les prérequis, confirme par une requête SQL en lecture seule que la connexion pointe sur `jdr_app`, démarre seulement les serveurs manquants et contrôle la page Vite, l’accès non authentifié à `/api/me` (401) et la route de connexion avec un corps vide (400/401). Le serveur PHP de développement utilise `back/public/dev-router.php` : les fichiers existants sous `public/` sont servis comme fichiers statiques, et les autres requêtes sont transmises à Symfony. Cela conserve les bons types MIME pour les images et autres médias. Il ne crée pas de compte, n’envoie pas d’identifiants, ne lance aucune migration et ne modifie pas le schéma.
 
 - Connexion manuelle : `http://127.0.0.1:5198/login`
 - Backend de refonte : `http://127.0.0.1:8001/api`

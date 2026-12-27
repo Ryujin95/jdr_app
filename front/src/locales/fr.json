@@ -181,7 +181,30 @@
     "navigation": {
       "wall": "Communication",
       "characters": "Personnages",
-      "map": "Carte"
+      "map": "Carte",
+      "settings": "Paramètres"
+    },
+    "settings": {
+      "eyebrow": "Gestion de campagne",
+      "title": "Paramètres",
+      "membershipEyebrow": "Participation",
+      "membershipTitle": "Accès à la campagne",
+      "inviteCodeTitle": "Code d'invitation",
+      "inviteCodeDescription": "Partage ce code avec les joueurs autorisés à rejoindre cette campagne.",
+      "leaveTitle": "Quitter la campagne",
+      "leaveDescription": "Tu quitteras la campagne et ne la verras plus dans tes campagnes.",
+      "leaveButton": "Quitter la campagne",
+      "leaving": "Départ en cours...",
+      "campaignEyebrow": "Responsabilité",
+      "campaignTitle": "Campagne et membres",
+      "transferDescription": "Transférer le rôle de maître de jeu à un membre de cette campagne.",
+      "loadPlayers": "Choisir un joueur",
+      "transferTarget": "Nouveau maître de jeu",
+      "deletePermanentTitle": "Suppression définitive de la campagne",
+      "deletePermanentDescription": "Le service actuel supprime définitivement la campagne. Vérifie les dépendances avant de confirmer.",
+      "mapsEyebrow": "Territoire",
+      "mapsTitle": "Cartes de campagne",
+      "mjOnly": "Ces paramètres sont réservés au maître de jeu de cette campagne."
     },
     "delete": "Supprimer la campagne",
     "deleting": "Suppression...",
@@ -200,6 +223,7 @@
       "submit": "Transférer",
       "loading": "Transfert…",
       "success": "Rôle MJ transféré.",
+      "player": "ce joueur",
       "noPlayers": "Aucun joueur disponible. Il faut au moins 1 Player dans la campagne.",
       "error": "Impossible de transférer le rôle MJ."
     }
@@ -346,7 +370,14 @@
     "sendToTrash": "Envoyer à la corbeille",
     "locationTrashed": "Lieu envoyé à la corbeille.",
     "noLocation": "Aucun lieu",
-    "locationExists": "Ce lieu existe déjà. Choisis un autre nom."
+    "locationExists": "Ce lieu existe déjà. Choisis un autre nom.",
+    "context": {
+      "title": "Actions de la carte",
+      "openZone": "Ouvrir cette zone",
+      "editZones": "Éditer les zones",
+      "createLocation": "Créer un lieu",
+      "campaignSettings": "Paramètres de campagne"
+    }
   },
   "trash": {
     "title": "Corbeille",

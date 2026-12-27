@@ -9,6 +9,10 @@ export default mergeConfig(
       include: [
         "tests/ui/authSession.test.jsx",
         "tests/ui/campaignPrototype.test.jsx",
+        "tests/ui/campaignDiceIntegration.test.jsx",
+        "tests/ui/campaignSettings.test.jsx",
+        "tests/ui/characterIdentityFields.test.jsx",
+        "tests/ui/mapContextMenu.test.jsx",
       ],
       pool: "threads",
       restoreMocks: true,

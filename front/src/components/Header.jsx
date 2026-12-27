@@ -9,8 +9,9 @@ import RightSidebar from "./RightSidebar.jsx";
 import "./HeaderFooter.css";
 
 function Header() {
-  const { pathname } = useLocation();
-  const isCampaignRoute = /^\/campaigns\/[^/]+(?:\/|$)/.test(pathname);
+  const { pathname, state } = useLocation();
+  const isCampaignRoute = /^\/campaigns\/[^/]+(?:\/|$)/.test(pathname)
+    || (/^\/characters\/[^/]+\/edit\/?$/.test(pathname) && Boolean(state?.campaign && state?.campaignId));
   const { isAuthenticated, user } = useContext(AuthContext);
   const [panelOpen, setPanelOpen] = useState(false);
   const { t, i18n } = useTranslation();

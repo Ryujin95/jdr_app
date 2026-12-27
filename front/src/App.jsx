@@ -23,6 +23,7 @@ import CampaignCharactersPage from "./pages/characters/CampaignCharactersPage.js
 import CampaignMapPage from "./pages/map/CampaignMapPage.jsx";
 import CampaignEditorPage from "./pages/CampaignEditorPage.jsx";
 import CampaignCreateMapPage from "./pages/CampaignCreateMapPage.jsx";
+import CampaignSettingsPage from "./pages/CampaignSettingsPage.jsx";
 import FriendProfilePage from "./pages/FriendProfilePage.jsx";
 
 function App() {
@@ -55,7 +56,8 @@ function App() {
           <Route path="characters" element={<CampaignCharactersPage />} />
           <Route path="map" element={<CampaignMapPage />} />
           <Route path="editor" element={<CampaignEditorPage />} />
-          <Route path="createMap" element={<CampaignCreateMapPage />} />
+          <Route path="settings" element={<CampaignSettingsPage />} />
+          <Route path="createMap" element={<CampaignSettingsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
